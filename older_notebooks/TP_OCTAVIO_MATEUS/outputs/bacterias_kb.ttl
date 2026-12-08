@@ -1,0 +1,135 @@
+@prefix ex: <http://example.org/bacteria#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:E_coli a ex:Bacterium,
+        ex:GramNegativeBacterium,
+        ex:PathogenicBacterium,
+        ex:TreatmentConflictBacterium ;
+    ex:causesDisease ex:UrinaryTractInfection ;
+    ex:hasGene ex:blaCTXM ;
+    ex:isolatedFrom ex:ICU ;
+    ex:mic 8.0 ;
+    ex:resistantTo ex:Ciprofloxacin .
+
+ex:K_pneumoniae a ex:Bacterium,
+        ex:GramNegativeBacterium,
+        ex:PathogenicBacterium,
+        ex:TreatmentConflictBacterium ;
+    ex:causesDisease ex:Pneumonia ;
+    ex:hasGene ex:blaKPC ;
+    ex:isolatedFrom ex:ICU ;
+    ex:mic 16.0 ;
+    ex:resistantTo ex:Meropenem .
+
+ex:P_aeruginosa a ex:Bacterium,
+        ex:GramNegativeBacterium,
+        ex:MultiDrugResistantBacterium,
+        ex:PathogenicBacterium,
+        ex:TreatmentConflictBacterium ;
+    ex:causesDisease ex:Pneumonia ;
+    ex:isolatedFrom ex:ICU ;
+    ex:mic 32.0 ;
+    ex:resistantTo ex:Ciprofloxacin,
+        ex:Meropenem .
+
+ex:S_aureus a ex:Bacterium,
+        ex:GramPositiveBacterium,
+        ex:PathogenicBacterium ;
+    ex:causesDisease ex:SkinInfection ;
+    ex:hasGene ex:mecA ;
+    ex:isolatedFrom ex:SurgeryWard ;
+    ex:mic 4.0 ;
+    ex:resistantTo ex:Oxacillin .
+
+ex:Sepsis a ex:Disease .
+
+ex:causesDisease a owl:ObjectProperty ;
+    rdfs:label "causes disease"@en ;
+    rdfs:domain ex:Bacterium ;
+    rdfs:range ex:Disease .
+
+ex:hasGene a owl:ObjectProperty ;
+    rdfs:label "has gene"@en ;
+    rdfs:domain ex:Bacterium ;
+    rdfs:range ex:Gene .
+
+ex:isolatedFrom a owl:ObjectProperty ;
+    rdfs:label "isolated from"@en ;
+    rdfs:domain ex:Bacterium ;
+    rdfs:range ex:HospitalWard .
+
+ex:mic a owl:DatatypeProperty ;
+    rdfs:label "MIC (toy value)"@en ;
+    rdfs:domain ex:Bacterium ;
+    rdfs:range xsd:decimal .
+
+ex:resistantTo a owl:ObjectProperty ;
+    rdfs:label "resistant to"@en ;
+    rdfs:domain ex:Bacterium ;
+    rdfs:range ex:Antibiotic .
+
+ex:treatedBy a owl:ObjectProperty ;
+    rdfs:label "treated by"@en ;
+    rdfs:domain ex:Disease ;
+    rdfs:range ex:Antibiotic .
+
+ex:GramPositiveBacterium a owl:Class ;
+    rdfs:label "Gram-positive bacterium"@en ;
+    rdfs:subClassOf ex:Bacterium .
+
+ex:MultiDrugResistantBacterium a owl:Class ;
+    rdfs:label "Multi-drug resistant bacterium"@en ;
+    rdfs:subClassOf ex:Bacterium .
+
+ex:Oxacillin a ex:Antibiotic .
+
+ex:SkinInfection a ex:Disease ;
+    ex:treatedBy ex:Vancomycin .
+
+ex:SurgeryWard a ex:HospitalWard .
+
+ex:UrinaryTractInfection a ex:Disease ;
+    ex:treatedBy ex:Ciprofloxacin .
+
+ex:Vancomycin a ex:Antibiotic .
+
+ex:blaCTXM a ex:Gene .
+
+ex:blaKPC a ex:Gene .
+
+ex:mecA a ex:Gene .
+
+ex:Pneumonia a ex:Disease ;
+    ex:treatedBy ex:Meropenem .
+
+ex:Ciprofloxacin a ex:Antibiotic .
+
+ex:GramNegativeBacterium a owl:Class ;
+    rdfs:label "Gram-negative bacterium"@en ;
+    rdfs:subClassOf ex:Bacterium .
+
+ex:HospitalWard a owl:Class ;
+    rdfs:label "Hospital ward"@en .
+
+ex:ICU a ex:HospitalWard .
+
+ex:Meropenem a ex:Antibiotic .
+
+ex:TreatmentConflictBacterium a owl:Class ;
+    rdfs:label "Treatment conflict bacterium"@en ;
+    rdfs:subClassOf ex:Bacterium .
+
+ex:Gene a owl:Class ;
+    rdfs:label "Resistance gene"@en .
+
+ex:Antibiotic a owl:Class ;
+    rdfs:label "Antibiotic"@en .
+
+ex:Disease a owl:Class ;
+    rdfs:label "Disease"@en .
+
+ex:Bacterium a owl:Class ;
+    rdfs:label "Bacterium"@en .
+

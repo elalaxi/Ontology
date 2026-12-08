@@ -1,0 +1,42 @@
+# --- Ontologies & large semantic data ---
+*.owl
+*.obo
+*.rdf
+*.ttl
+*.nt
+*.nq
+*.jsonld
+*.owx
+*.ofn
+
+# --- Archives ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.7z
+
+# --- Model weights / checkpoints ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+checkpoints/
+models/
+
+# --- Notebook & Python clutter ---
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/

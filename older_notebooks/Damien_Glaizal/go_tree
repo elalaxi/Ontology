@@ -1,0 +1,5 @@
+// GO term hierarchy for GO:0008150
+digraph {
+	"GO:0008150" [label="GO:0008150
+biological_process"]
+}

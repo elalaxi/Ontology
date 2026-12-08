@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ex="http://example.org/bacteria#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/bacteria#Bacterium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Bacterium</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#blaCTXM">
+    <rdf:type rdf:resource="http://example.org/bacteria#Gene"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#isolatedFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">isolated from</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/bacteria#HospitalWard"/>
+    <rdfs:domain rdf:resource="http://example.org/bacteria#Bacterium"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#MultiDrugResistantBacterium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdfs:label xml:lang="en">Multi-drug resistant bacterium</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Pneumonia">
+    <rdf:type rdf:resource="http://example.org/bacteria#Disease"/>
+    <ex:treatedBy rdf:resource="http://example.org/bacteria#Meropenem"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Disease">
+    <rdfs:label xml:lang="en">Disease</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#treatedBy">
+    <rdfs:range rdf:resource="http://example.org/bacteria#Antibiotic"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">treated by</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/bacteria#Disease"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#P_aeruginosa">
+    <ex:isolatedFrom rdf:resource="http://example.org/bacteria#ICU"/>
+    <ex:resistantTo rdf:resource="http://example.org/bacteria#Meropenem"/>
+    <ex:resistantTo rdf:resource="http://example.org/bacteria#Ciprofloxacin"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#GramNegativeBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#PathogenicBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#TreatmentConflictBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#MultiDrugResistantBacterium"/>
+    <ex:causesDisease rdf:resource="http://example.org/bacteria#Pneumonia"/>
+    <ex:mic rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32.0</ex:mic>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#hasGene">
+    <rdfs:domain rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has gene</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/bacteria#Gene"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#GramNegativeBacterium">
+    <rdfs:label xml:lang="en">Gram-negative bacterium</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#E_coli">
+    <ex:isolatedFrom rdf:resource="http://example.org/bacteria#ICU"/>
+    <ex:mic rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</ex:mic>
+    <ex:resistantTo rdf:resource="http://example.org/bacteria#Ciprofloxacin"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#GramNegativeBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#PathogenicBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#TreatmentConflictBacterium"/>
+    <ex:hasGene rdf:resource="http://example.org/bacteria#blaCTXM"/>
+    <ex:causesDisease rdf:resource="http://example.org/bacteria#UrinaryTractInfection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#S_aureus">
+    <ex:hasGene rdf:resource="http://example.org/bacteria#mecA"/>
+    <ex:isolatedFrom rdf:resource="http://example.org/bacteria#SurgeryWard"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#GramPositiveBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#PathogenicBacterium"/>
+    <ex:resistantTo rdf:resource="http://example.org/bacteria#Oxacillin"/>
+    <ex:causesDisease rdf:resource="http://example.org/bacteria#SkinInfection"/>
+    <ex:mic rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ex:mic>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Oxacillin">
+    <rdf:type rdf:resource="http://example.org/bacteria#Antibiotic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#UrinaryTractInfection">
+    <rdf:type rdf:resource="http://example.org/bacteria#Disease"/>
+    <ex:treatedBy rdf:resource="http://example.org/bacteria#Ciprofloxacin"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#K_pneumoniae">
+    <ex:resistantTo rdf:resource="http://example.org/bacteria#Meropenem"/>
+    <ex:hasGene rdf:resource="http://example.org/bacteria#blaKPC"/>
+    <ex:isolatedFrom rdf:resource="http://example.org/bacteria#ICU"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#GramNegativeBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#PathogenicBacterium"/>
+    <rdf:type rdf:resource="http://example.org/bacteria#TreatmentConflictBacterium"/>
+    <ex:causesDisease rdf:resource="http://example.org/bacteria#Pneumonia"/>
+    <ex:mic rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</ex:mic>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#TreatmentConflictBacterium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdfs:label xml:lang="en">Treatment conflict bacterium</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#mic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">MIC (toy value)</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#causesDisease">
+    <rdfs:label xml:lang="en">causes disease</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://example.org/bacteria#Disease"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#blaKPC">
+    <rdf:type rdf:resource="http://example.org/bacteria#Gene"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#HospitalWard">
+    <rdfs:label xml:lang="en">Hospital ward</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#SurgeryWard">
+    <rdf:type rdf:resource="http://example.org/bacteria#HospitalWard"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#resistantTo">
+    <rdfs:range rdf:resource="http://example.org/bacteria#Antibiotic"/>
+    <rdfs:domain rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdfs:label xml:lang="en">resistant to</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Antibiotic">
+    <rdfs:label xml:lang="en">Antibiotic</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#SkinInfection">
+    <rdf:type rdf:resource="http://example.org/bacteria#Disease"/>
+    <ex:treatedBy rdf:resource="http://example.org/bacteria#Vancomycin"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#mecA">
+    <rdf:type rdf:resource="http://example.org/bacteria#Gene"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#GramPositiveBacterium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/bacteria#Bacterium"/>
+    <rdfs:label xml:lang="en">Gram-positive bacterium</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Gene">
+    <rdfs:label xml:lang="en">Resistance gene</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Vancomycin">
+    <rdf:type rdf:resource="http://example.org/bacteria#Antibiotic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Meropenem">
+    <rdf:type rdf:resource="http://example.org/bacteria#Antibiotic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Sepsis">
+    <rdf:type rdf:resource="http://example.org/bacteria#Disease"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#Ciprofloxacin">
+    <rdf:type rdf:resource="http://example.org/bacteria#Antibiotic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/bacteria#ICU">
+    <rdf:type rdf:resource="http://example.org/bacteria#HospitalWard"/>
+  </rdf:Description>
+</rdf:RDF>

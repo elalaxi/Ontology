@@ -1,0 +1,27 @@
+@prefix ex: <http://example.org/bacteria#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:E_coli ex:causesDisease ex:UrinaryTractInfection ;
+    ex:hasGene ex:blaCTXM ;
+    ex:isolatedFrom ex:ICU ;
+    ex:mic 8.0 ;
+    ex:resistantTo ex:Ciprofloxacin .
+
+ex:K_pneumoniae ex:causesDisease ex:Pneumonia ;
+    ex:hasGene ex:blaKPC ;
+    ex:isolatedFrom ex:ICU ;
+    ex:mic 16.0 ;
+    ex:resistantTo ex:Meropenem .
+
+ex:P_aeruginosa ex:causesDisease ex:Pneumonia ;
+    ex:isolatedFrom ex:ICU ;
+    ex:mic 32.0 ;
+    ex:resistantTo ex:Ciprofloxacin,
+        ex:Meropenem .
+
+ex:S_aureus ex:causesDisease ex:SkinInfection ;
+    ex:hasGene ex:mecA ;
+    ex:isolatedFrom ex:SurgeryWard ;
+    ex:mic 4.0 ;
+    ex:resistantTo ex:Oxacillin .
+
